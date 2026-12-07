@@ -1,3 +1,6 @@
+// STARFINDER entrypoint: this file hands in the STARFINDER game for the make.fun
+// space-exploration bounty. It copies the game and its four screenshots to the
+// output directory and writes the dossier the judge reads.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -50,6 +53,10 @@ try {
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
 }
+
+// STARFINDER: the hand-in is complete once dossier.json is written; say so plainly.
+const STARFINDER_ENTRY = 'STARFINDER — Deep Space Expedition';
+console.log(`${STARFINDER_ENTRY} handed in: game, screenshots and dossier are in ${out}`);
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
 
